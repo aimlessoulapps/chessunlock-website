@@ -18,7 +18,7 @@
 .jc-out p{margin:0;font-size:15px;line-height:1.6;color:#d4d7ca}.jc-out p+p{margin-top:12px;border-top:1px solid #4a5046;padding-top:12px}
 .jc-big{display:block;font:700 clamp(38px,5vw,54px)/1.1 Manrope,sans-serif;letter-spacing:-2px;color:#f59a68;margin-bottom:6px}
 .jc-out b{color:#fff}
-.jc-calc .btn{margin-top:16px}.jc-msg{font-size:14px;line-height:1.5;min-height:21px;margin:10px 0 0;color:#454b40}
+.jc-msg{font-size:14px;line-height:1.5;min-height:21px;margin:10px 0 0;color:#454b40}
 .jc-rules p,.jc-text p{font-size:16px;line-height:1.7;color:#5c6055}.jc-rules .number{font-size:14px;font-weight:700;color:#b04f1d}
 .jc-track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:center}
 .jc-text .btn,.jc-text button{margin-top:6px}
@@ -50,7 +50,6 @@
 <div class="jc-row"><label for="jc-opens"><span>Times you open those apps each day</span><output id="jc-opens-o" for="jc-opens">10 times</output></label><input id="jc-opens" type="range" min="1" max="60" step="1" value="10"></div>
 <div class="jc-row"><label for="jc-mins"><span>Time you take on one puzzle</span><output id="jc-mins-o" for="jc-mins">2 minutes</output></label><input id="jc-mins" type="range" min="1" max="5" step="1" value="2"></div>
 <div class="jc-out" aria-live="polite"><p><span class="jc-big" id="jc-total">1,800 puzzles</span>could fit in the <b id="jc-time">60 hours</b> you'd scroll in 30 days.</p><p>One puzzle before each open is <b id="jc-rule">300 puzzles</b>, about <b id="jc-ruletime">10 hours</b> of chess.</p></div>
-<button class="btn" type="button" id="jc-share">Share my number</button><p class="jc-msg" id="jc-share-msg" role="status"></p>
 <p class="jc-fine">An estimate from the three numbers you set. Your phone shows your real screen time under Screen Time on iPhone or Digital Wellbeing on Android.</p></div></section>
 <section class="section jc-rules"><h2>How the challenge works</h2><div class="steps"><article class="step"><span class="number">Before you start</span><h3>Pick your scroll apps</h3><p>Choose the ones you open without thinking. One is enough, and you can add more later.</p></article><article class="step"><span class="number">Every time</span><h3>Solve one puzzle first</h3><p>One puzzle before each open. The point is the pause, so there's no rush to solve it.</p></article><article class="step"><span class="number">At the end of the day</span><h3>Tick off your square</h3><p>Kept to it today? Tick the day below. If you miss one, carry on tomorrow. You don't go back to day 1.</p></article></div></section>
 <section class="focus" id="my-30-days"><div class="section jc-track"><div class="jc-text"><h2>Your 30 squares</h2><p>Say you're in, and tick a square for each day you keep the rule. No account or email needed.</p>
@@ -74,7 +73,7 @@
   var H=$('jc-hours'),O=$('jc-opens'),M=$('jc-mins');
   function calc(){
     var h=+H.value,o=+O.value,m=+M.value;
-    var r={hours:h*DAYS,total:Math.floor(h*60*DAYS/m),rule:o*DAYS,ruleHours:o*DAYS*m/60,daily:h};
+    var r={hours:h*DAYS,total:Math.floor(h*60*DAYS/m),rule:o*DAYS,ruleHours:o*DAYS*m/60};
     $('jc-hours-o').textContent=h<1?'30 minutes':unit(h,'hour');
     $('jc-opens-o').textContent=o===1?'once':o+' times';
     $('jc-mins-o').textContent=unit(m,'minute');
@@ -82,7 +81,6 @@
     $('jc-total').textContent=n(r.total)+' puzzles';$('jc-time').textContent=hoursText(r.hours);
     $('jc-rule').textContent=n(r.rule)+' puzzles';$('jc-ruletime').textContent=hoursText(r.ruleHours);
     [H,O,M].forEach(function(e){e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')});
-    return r;
   }
   [H,O,M].forEach(function(e){e.addEventListener('input',calc)});calc();
 
@@ -97,11 +95,6 @@
     if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:text,url:URL}).catch(function(e){if(e.name!=='AbortError')copy()});
     else copy();
   }
-  $('jc-share').onclick=function(){
-    var r=calc();
-    share('I scroll about '+hoursText(r.daily)+' a day. In 30 days, that\'s time for '+n(r.total)+' chess puzzles. This January I\'m solving one puzzle before every scroll.',$('jc-share-msg'));
-  };
-
   // 30 squares, kept in this browser only
   var pad=function(x){return (x<10?'0':'')+x};
   var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
