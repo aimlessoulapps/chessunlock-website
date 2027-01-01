@@ -37,8 +37,11 @@
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
     gtag('js',new Date());
     var page=new URL(here.href);page.searchParams.delete('from');page.hash='';
-    if(from){page.searchParams.set('utm_source',from);page.searchParams.set('utm_medium','referral');page.searchParams.set('utm_campaign',from)}
-    gtag('config',ID,{page_location:page.href,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:34128000});
+    var set={page_location:page.href,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:34128000};
+    if(from){set.campaign_source=from;set.campaign_medium='referral';set.campaign_name=from}
+    // 'set' rather than options on 'config': Google's tag ignored the options there
+    gtag('set',set);
+    gtag('config',ID);
     var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
   function stop(){
     window['ga-disable-'+ID]=true;on=false;
