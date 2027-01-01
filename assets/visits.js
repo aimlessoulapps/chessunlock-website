@@ -10,7 +10,7 @@
 
   // The link name travels in the address, so nothing is saved in the browser for it
   var here=new URL(location.href);
-  var from=(here.searchParams.get('from')||'').toLowerCase().replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/^-+|-+$/g,'').slice(0,30);
+  var from=(here.searchParams.get('from')||here.searchParams.get('utm_campaign')||'').toLowerCase().replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/^-+|-+$/g,'').slice(0,30);
 
   // Store buttons and links to our other pages
   var label=from||'website';
@@ -36,13 +36,13 @@
     window.dataLayer=window.dataLayer||[];
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
     gtag('js',new Date());
-    var page=new URL(here.href);page.searchParams.delete('from');page.hash='';
-    var set={page_location:page.href,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:34128000};
-    if(from){set.campaign_source=from;set.campaign_medium='referral';set.campaign_name=from}
-    // 'set' rather than options on 'config': Google's tag ignored the options there
-    gtag('set',set);
+    gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});
     gtag('config',ID);
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+    // Google's tag reads the link name from utm_ values in the address, so they stand there while it starts
+    if(from)history.replaceState(history.state,'','?utm_source='+from+'&utm_medium=referral&utm_campaign='+from+location.hash);
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+    s.onload=s.onerror=function(){if(from)setTimeout(function(){history.replaceState(history.state,'','?from='+from+location.hash)},2000)};
+    document.head.appendChild(s)}
   function stop(){
     window['ga-disable-'+ID]=true;on=false;
     document.cookie.split(';').forEach(function(c){
