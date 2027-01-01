@@ -106,7 +106,7 @@
       for(var c=0;c<8;c++){
         var f=me==='w'?c:7-c,k=me==='w'?8-r:r+1,s='abcdefgh'[f]+k,b=document.createElement('button');
         b.type='button';b.dataset.s=s;b.tabIndex=-1;b.setAttribute('role','gridcell');
-        b.base='dp-sq'+((f+k)%2?'':' dk');
+        b.base='dp-sq'+((f+k)%2?' dk':'');
         if(c===0)b.insertAdjacentHTML('beforeend','<i class="r">'+k+'</i>');
         if(r===7)b.insertAdjacentHTML('beforeend','<i class="f">'+s[0]+'</i>');
         b.appendChild(document.createElement('span'));
