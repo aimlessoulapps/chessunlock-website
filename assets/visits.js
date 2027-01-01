@@ -64,9 +64,11 @@
     document.head.appendChild(css);
     var box=document.createElement('section');box.className='vc';box.setAttribute('aria-label','Cookie notice');
     box.innerHTML='<p>Can we count your visit? It uses Google Analytics cookies and shows us which links help people find ChessUnlock. <a href="/privacy/#website-visits">Read more</a></p><div><button type="button" data-v="no">No thanks</button><button type="button" data-v="yes">OK</button></div>';
-    box.onclick=function(e){var v=e.target.getAttribute('data-v');if(v){choose(v);box.remove();document.body.style.paddingBottom=''}};
+    box.onclick=function(e){var v=e.target.getAttribute('data-v');if(v){choose(v);box.remove();room('')}};
     document.body.appendChild(box);
-    document.body.style.paddingBottom=box.offsetHeight+24+'px'}
+    room(box.offsetHeight+24+'px')}
+  // Keeps the notice from covering what the page scrolls to
+  function room(px){document.body.style.paddingBottom=px;document.documentElement.style.scrollPaddingBottom=px}
 
   // The switch on the privacy page
   var sw=document.getElementById('visit-switch');
