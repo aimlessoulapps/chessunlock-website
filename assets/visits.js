@@ -34,7 +34,8 @@
     window['ga-disable-'+ID]=false;
     if(quiet||on)return;on=true;
     window.dataLayer=window.dataLayer||[];
-    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    // No ad cookies and no ad personalization. Don't add ad_user_data:'denied': Analytics then shows none of the visits (tested 2 January 2027)
+    gtag('consent','default',{ad_storage:'denied',ad_personalization:'denied',analytics_storage:'granted'});
     gtag('js',new Date());
     gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});
     gtag('config',ID);
